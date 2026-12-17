@@ -35,6 +35,8 @@ def jpeg_dimensions(data: bytes) -> tuple[int, int]:
         seg_len = struct.unpack_from(">H", data, pos + 2)[0]
         if seg_len < 2:
             raise ValueError(f"corrupt JPEG segment length at offset {pos}")
+        if pos + 2 + seg_len > len(data):
+            raise ValueError(f"truncated JPEG segment at offset {pos}")
         pos += 2 + seg_len
     raise ValueError("no JPEG start-of-frame segment found")
 
